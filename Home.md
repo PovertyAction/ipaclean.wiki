@@ -111,7 +111,7 @@ The `ipaodksplit` command is designed to process XLSForm files and create dummy 
 
 The `ipaodksplit` command is especially useful for survey datasets with select_multiple questions, allowing researchers to create individual dummy variables for each option in the select_multiple questions. The command provides a much more streamlined and easier method for splitiing select_multiple variables during data cleaning. 
 
-Example
+**Example**:
 
 In this example, `ipaodksplit` is used to label the dummy variables and assign value labels for binary responses (e.g., "Yes" and "No"). A prefix is added to avoid naming conflicts.
 
@@ -122,10 +122,27 @@ use "Employment Status and Consumption Patterns in 2023.dta", clear
 label define yesno 0 "No" 1 "Yes"
 * Split variables and label dummies using yesno value label
 ipaodksplit using "Employment Status and Consumption Patterns in 2023.xlsx", order label vallab(yesno) prefix(_)
-
 ```
 
+# ipaodkmergerepeats – Reshape and Merge ODK/SurveyCTO Repeat Groups
 
+The `ipaodkmergerepeats` command is designed to reshape and merge repeat group datasets from ODK or SurveyCTO forms into a main dataset. It simplifies the process of handling nested repeat groups, enabling users to consolidate data collected from repeat groups into a single, merged file.
+
+** Use Case**:
+The `ipaodkmergerepeats` command is ideal for merging repeat group datasets that are common in SurveyCTO and ODK data collection. This functionality is particularly useful when you have nested data structures, such as a survey that includes household members and each member's individual responses.
+
+**Example:**
+
+In this example, ipaodkmergerepeats is used to reshape and merge repeat group data, then save a copy of the merged dataset to disk.
+
+```Stata
+* Unzip and load test data
+unzipfile "https://raw.github.com/PovertyAction/ipaclean/main/data/ipamergerepeats_test_data.zip"
+
+* Reshape and merge repeat groups, then save the merged dataset
+ipaodkmergerepeats using "Nested Repeat Data.dta", saving("Nested Repeat Data_merged") replace
+
+```
 
 
 
