@@ -179,3 +179,63 @@ ipacompare, id(hhid) date(submissiondate) consent(consent, 1) outcome(complete, 
     outfile(compare.xlsx) replace
 ```
 
+# ipacodebook – Describe Data Content and Export Codebook to Excel
+
+The `ipacodebook` command generates an Excel codebook that summarizes the variable names, labels, types, number and percentage of missing values, and the number of distinct values for each variable. Additionally, it can produce a template for variable name and label corrections, which can be applied back to the dataset. Users can also specify statistics to be included in the codebook, such as mean, standard deviation, or percentiles.
+
+**Use case**:
+
+The `ipacodebook` command is particularly useful for projects that require detailed documentation of survey or research data. By exporting a comprehensive codebook, it enables researchers to review, document, and share key details about their datasets. The template feature allows for easy adjustments to variable names and labels, which can then be applied back to the data.
+
+**Example**:
+
+**Example 1**: Exporting a Simple Codebook for All Variables
+
+This example demonstrates how to export a codebook for all variables in the auto dataset, overwriting any existing file.
+
+```Stata
+* Load example data
+sysuse auto, clear
+
+* Export codebook for all variables
+ipacodebook _all using "auto_codebook.xlsx", replace
+```
+
+**Example 2**: Using Notes as Variable Labels
+
+In this example, the codebook is generated using notes as variable labels when the notes are longer than the labels.
+
+```Stata
+* Export codebook using notes as labels if notes are longer
+ipacodebook _all using "auto_codebook.xlsx", note(1, longer) replace
+```
+
+**Example 3**: Generating a Template Codebook and Applying Changes
+
+This example shows how to create a codebook template to edit variable names and labels, then apply the changes back to the dataset.
+
+```Stata
+* Generate a template codebook for editing
+ipacodebook _all using "auto_codebook.xlsx", template replace
+
+* After editing the template, apply the changes
+ipacodebook _all using "auto_codebook_NEW.xlsx", applyusing("auto_codebook.xlsx") replace
+```
+
+**Example 4**: Exporting a Codebook with Selected Statistics
+
+In this example, the codebook includes specific statistics (mean, p25, p50, and p75) for all numeric variables.
+
+```Stata
+* Export codebook with selected statistics
+ipacodebook _all using "auto_codebook.xlsx", replace statistics(mean p25 p50 p75)
+```
+
+**Example 5:** Exporting a Codebook with Statistics for Specific Variables
+
+This example shows how to generate a codebook including mean, median, and standard deviation for only the price and mpg variables.
+
+```Stata
+* Export codebook with statistics for selected variables
+ipacodebook _all using "auto_codebook.xlsx", replace statistics(mean median sd) statvariables(price 
+```
