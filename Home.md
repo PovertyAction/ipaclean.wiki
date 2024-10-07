@@ -144,5 +144,38 @@ ipaodkmergerepeats using "Nested Repeat Data.dta", saving("Nested Repeat Data_me
 
 ```
 
+# ipacompare – Compare Datasets Across Multiple Survey Rounds
 
+The `ipacompare` command is designed to track and compare datasets across multiple rounds of survey data collection. It generates an Excel report that highlights survey completion rates and data completeness across different rounds, providing valuable insights into respondent tracking and survey participation over time.
+
+**Use Case**:
+
+The `ipacompare` command is especially useful for longitudinal studies or any survey project involving repeated data collection. It allows researchers to compare respondent data across multiple rounds, enabling them to assess consistency, track consent rates and analyze survey outcomes.
+
+**Examples**:
+**Example 1**: Comparing Four Survey Rounds with a Master Dataset
+
+In this example, `ipacompare` is used to track data across four rounds of data collection against a master dataset. The master dataset includes respondent demographics, consent, and outcome information, allowing for detailed tracking and reporting.
+
+```Stata
+* Unzip and load test data
+unzipfile "https://raw.github.com/PovertyAction/ipaclean/main/data/ipacompare_test_data.zip"
+
+* Compare data from four survey rounds with a master dataset
+ipacompare, id(hhid) date(submissiondate) keepmaster(sex) consent(consent, 1) outcome(complete, 1 2) masterdata("Deworming Project - Master Dataset") ///
+    s1("Deworming Project - Census", "Census") s2("Deworming Project - Baseline", "Baseline") s3("D Project - Midline", "Midline") s4("Deworming Project - Endline", "Endline") ///
+    outfile(compare.xlsx) replace
+
+```
+
+**Example 2:** Comparing Four Survey Rounds Without a Master Dataset
+
+In this case, `ipacompare` compares four rounds of survey data without a master dataset. The command compiles IDs from all rounds, tracking consent and outcome information over time.
+
+```Stata
+* Compare data from four survey rounds without a master dataset
+ipacompare, id(hhid) date(submissiondate) consent(consent, 1) outcome(complete, 1 2) ///
+    s1("Deworming Project - Census", "Census") s2("Deworming Project - Baseline", "Baseline") s3("Deworming Project - Midline", "Midline") s4("Deworming Project - Endline", "Endline") ///
+    outfile(compare.xlsx) replace
+```
 
