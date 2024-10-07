@@ -103,7 +103,7 @@ use "master_data", clear
 ipamerge 1:1 make using "using_data", safely outfile("mergereport.xlsx", replace)
 ```
 
-# ipaodksplit – Create Dummy Variables from SurveyCTO/ODK select_multiple Questions
+## ipaodksplit – Create Dummy Variables from SurveyCTO/ODK select_multiple Questions
 
 The `ipaodksplit` command is designed to process XLSForm files and create dummy variables for select_multiple questions in SurveyCTO or ODK datasets. It reads the specified XLSForm and generates dummy variables based on the choices provided for each select_multiple question. This command can efficiently handle multiple languages and provides flexibility in variable labeling and ordering.
 
@@ -144,7 +144,7 @@ ipaodkmergerepeats using "Nested Repeat Data.dta", saving("Nested Repeat Data_me
 
 ```
 
-# ipacompare – Compare Datasets Across Multiple Survey Rounds
+## ipacompare – Compare Datasets Across Multiple Survey Rounds
 
 The `ipacompare` command is designed to track and compare datasets across multiple rounds of survey data collection. It generates an Excel report that highlights survey completion rates and data completeness across different rounds, providing valuable insights into respondent tracking and survey participation over time.
 
@@ -179,7 +179,7 @@ ipacompare, id(hhid) date(submissiondate) consent(consent, 1) outcome(complete, 
     outfile(compare.xlsx) replace
 ```
 
-# ipacodebook – Describe Data Content and Export Codebook to Excel
+## ipacodebook – Describe Data Content and Export Codebook to Excel
 
 The `ipacodebook` command generates an Excel codebook that summarizes the variable names, labels, types, number and percentage of missing values, and the number of distinct values for each variable. Additionally, it can produce a template for variable name and label corrections, which can be applied back to the dataset. Users can also specify statistics to be included in the codebook, such as mean, standard deviation, or percentiles.
 
