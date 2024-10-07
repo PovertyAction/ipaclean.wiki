@@ -36,15 +36,15 @@ The package includes several key commands:
 
 ## ipaappend – Safely Append Datasets
 
-The ipaappend command is designed to safely append Stata-format datasets to an existing dataset in memory with additional features to avoid common issues such as mismatched variable types. This command ensures data consistency and optionally allows for a detailed append report to assess potential type conflicts. ipaappend's safely option is an alternative to using the force option with the Stata default append command which will lead to data lose. The safely option checks for the best data type that can accommodate all values and converts the variable in the master or using datasets so the append can happen without data loss. 
+The `ipaappend` command is designed to safely append Stata-format datasets to an existing dataset in memory with additional features to avoid common issues such as mismatched variable types. This command ensures data consistency and optionally allows for a detailed append report to assess potential type conflicts. `ipaappend`'s `safely` option is an alternative to using the `force` option with the Stata default `append` command which will lead to data loss. The `safely` option checks for the best data type that can accommodate all values and converts the variable in the master or using datasets so the append can happen without data loss. 
 
 **Use case**:
 
-The ipaappend command is especially useful in cases where datasets need to be appended but variables contain inconsistent data types across datasets eg. price variable is numeric in master dataset and string in using dataset. It ensures that appending doesn’t lead to data loss or incompatibilities that could result from variable mismatches.
+The `ipaappend` command is especially useful in cases where datasets need to be appended but variables contain inconsistent data types across datasets eg. price variable is numeric in master dataset and string in using dataset. It ensures that appending doesn’t lead to data loss or incompatibilities that could result from variable mismatches.
 
 **Example**:
 
-Suppose you have two datasets containing car data — one with data for domestic cars, where price is recorded as a string, and one with data for foreign cars, where price is numeric. Using Stata's native append command with the force option could result in data loss. However, ipaappend with the safely option will handle the type mismatch without data loss.
+Suppose you have two datasets containing car data — one with data for domestic cars, where price is recorded as a string, and one with data for foreign cars, where price is numeric. Using Stata's native `append` command with the force option could result in data loss. However, `ipaappend` with the `safely` option will handle the type mismatch without data loss.
 
 ```Stata
 * Prepare datasets
@@ -68,8 +68,39 @@ use foreign, clear
 ipaappend using domestic, outfile("append_report.xlsx") safely replace
 ```
 
- 
+## ipamerge – Safely Merge Datasets 
 
+The `ipamerge` command is designed to safely merge Stata-format datasets on one or more key variables while avoiding issues such as mismatched variable types. This command performs match merges (one-to-one, one-to-many, many-to-one, and many-to-many), ensuring data consistency and offering an alternative to Stata's `merge` command. With the `safely` option, `ipamerge` can handle type conflicts that would otherwise result in data loss or errors, converting variable types where necessary to retain all data during the merge process.
 
+**Use case**:
+
+The ipamerge command is especially useful for merging datasets with inconsistent variable types. For example, if a variable is numeric in the master dataset but a string in the using dataset, ipamerge with the safely option will convert data types as needed to avoid data loss or merge errors.
+
+**Example**:
+
+Suppose you have two datasets containing car information, one with foreign as a string variable and another with price as a string variable. Attempting a merge with the default Stata merge command may lead to errors or data loss when using force. However, `ipamerge` with the safely option will manage these inconsistencies without data loss.
+
+```Stata
+* Prepare datasets
+sysuse auto, clear
+keep make price trunk weight length turn displacement gear_ratio foreign
+tostring foreign, force replace
+save "using_data", replace
+
+sysuse auto, clear
+keep make price mpg rep78 headroom foreign
+tostring price, replace
+save "master_data", replace
+
+* Attempting a standard merge with the native merge command will cause an error
+merge 1:1 make using "using_data"
+
+* Using the force option will lead to missing values
+merge 1:1 make using "using_data", force
+
+* Using ipamerge's safely option to handle data type mismatch safely
+use "master_data", clear
+ipamerge 1:1 make using "using_data", safely outfile("mergereport.xlsx", replace)
+```
 
 
