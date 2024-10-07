@@ -124,7 +124,7 @@ label define yesno 0 "No" 1 "Yes"
 ipaodksplit using "Employment Status and Consumption Patterns in 2023.xlsx", order label vallab(yesno) prefix(_)
 ```
 
-# ipaodkmergerepeats – Reshape and Merge ODK/SurveyCTO Repeat Groups
+## ipaodkmergerepeats – Reshape and Merge ODK/SurveyCTO Repeat Groups
 
 The `ipaodkmergerepeats` command is designed to reshape and merge repeat group datasets from ODK or SurveyCTO forms into a main dataset. It simplifies the process of handling nested repeat groups, enabling users to consolidate data collected from repeat groups into a single, merged file.
 
