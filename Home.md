@@ -103,4 +103,29 @@ use "master_data", clear
 ipamerge 1:1 make using "using_data", safely outfile("mergereport.xlsx", replace)
 ```
 
+# ipaodksplit – Create Dummy Variables from SurveyCTO/ODK select_multiple Questions
+
+The `ipaodksplit` command is designed to process XLSForm files and create dummy variables for select_multiple questions in SurveyCTO or ODK datasets. It reads the specified XLSForm and generates dummy variables based on the choices provided for each select_multiple question. This command can efficiently handle multiple languages and provides flexibility in variable labeling and ordering.
+
+**Use case**:
+
+The `ipaodksplit` command is especially useful for survey datasets with select_multiple questions, allowing researchers to create individual dummy variables for each option in the select_multiple questions. The command provides a much more streamlined and easier method for splitiing select_multiple variables during data cleaning. 
+
+Example
+
+In this example, `ipaodksplit` is used to label the dummy variables and assign value labels for binary responses (e.g., "Yes" and "No"). A prefix is added to avoid naming conflicts.
+
+```Stata
+* Import Data
+use "Employment Status and Consumption Patterns in 2023.dta", clear
+* Define custom value labels and process select_multiple questions
+label define yesno 0 "No" 1 "Yes"
+* Split variables and label dummies using yesno value label
+ipaodksplit using "Employment Status and Consumption Patterns in 2023.xlsx", order label vallab(yesno) prefix(_)
+
+```
+
+
+
+
 
